@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsenal FC — The Gunners Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --arsenal-red: #EF0107;
+      --arsenal-red-dark: #B80005;
+      --arsenal-navy: #063672;
+      --arsenal-gold: #9C824A;
+      --bg-light: #F8F9FB;
+      --surface-white: #FFFFFF;
+      --text-dark: #141821;
+      --text-muted: #556070;
+      --border-soft: #E5E8EE;
+      --shadow-sm: 0 6px 20px rgba(6, 54, 114, 0.06);
+      --shadow-md: 0 14px 34px rgba(20, 24, 33, 0.12);
+      --radius-md: 14px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--arsenal-red);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--arsenal-red), var(--arsenal-red-dark));
+      color: var(--surface-white);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      border: 2px solid var(--arsenal-gold);
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 15px;
+      border-radius: 999px;
+      transition: all 0.22s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background-color: var(--arsenal-red);
+      color: var(--surface-white);
+      transform: translateY(-1px);
+    }
+
+    .nav-link--cta {
+      background-color: var(--arsenal-navy);
+      color: var(--surface-white);
+    }
+
+    .nav-link--cta:hover {
+      background-color: var(--arsenal-red-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      background:
+        linear-gradient(125deg, rgba(6, 54, 114, 0.92) 0%, rgba(184, 0, 5, 0.9) 55%, rgba(239, 1, 7, 0.95) 100%);
+      color: var(--surface-white);
+      padding: 88px 24px;
+      border-bottom: 5px solid var(--arsenal-gold);
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFF4D6;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--surface-white);
+      color: var(--arsenal-red-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: #FFF5F5;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      color: var(--surface-white);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      color: #FFE49E;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 8px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.22);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--surface-white);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Sections */
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 24px 64px;
+    }
+
+    section.content-section {
+      margin-top: 56px;
+      background: var(--surface-white);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--arsenal-red);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--arsenal-navy);
+    }
+
+    .section-header span {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--arsenal-red);
+    }
+
+    /* Cards & Grids */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--arsenal-red);
+    }
+
+    .info-card h3 {
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .role-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--surface-white);
+      background-color: var(--arsenal-red);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .role-pill--navy {
+      background-color: var(--arsenal-navy);
+    }
+
+    .role-pill--gold {
+      background-color: var(--arsenal-gold);
+    }
+
+    .detail-list {
+      margin-top: 12px;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .detail-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--arsenal-navy);
+      color: var(--surface-white);
+      text-align: center;
+      padding: 28px 20px;
+      margin-top: 56px;
+      border-top: 4px solid var(--arsenal-red);
+    }
+
+    footer p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    footer a {
+      color: #FFE49E;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-inner,
+      .cards-3,
+      .cards-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-container {
+        height: auto;
+        padding: 14px 18px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      html {
+        scroll-padding-top: 126px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- เมนูนำทางแบบคลิกลิงก์ไปยังแต่ละส่วน -->
+  <nav class="navbar" aria-label="เมนูหลักสโมสรอาร์เซนอล">
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <span class="brand-badge">AFC</span>
+        <span>ARSENAL FC</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#about" class="nav-link">ภาพรวมสโมสร</a></li>
+        <li><a href="#squad" class="nav-link">ขุมกำลังสำคัญ</a></li>
+        <li><a href="#history" class="nav-link">เกียรติประวัติ</a></li>
+        <li><a href="#stadium" class="nav-link nav-link--cta">สนามเหย้า &amp; อัตลักษณ์</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ส่วนหัวหลัก (Hero) -->
+  <header id="top" class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-tag">VICTORIA CONCORDIA CRESCIT</span>
+        <h1>สโมสรฟุตบอลอาร์เซนอล<br />จิตวิญญาณแห่งปืนใหญ่</h1>
+        <p>
+          เว็บไซต์หน้าเดียวรวบรวมข้อมูลสำคัญของสโมสรฟุตบอลอาร์เซนอล ออกแบบด้วยโครงสร้าง UX/UI ที่ชัดเจน
+          คลิกเลือกเมนูด้านบนเพื่ออ่านรายละเอียดในแต่ละหมวดได้ทันที
+        </p>
+        <div class="hero-actions">
+          <a href="#squad" class="btn btn-primary">ดูข้อมูลขุมกำลัง</a>
+          <a href="#history" class="btn btn-outline">สำรวจเกียรติประวัติ</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="สถิติโดยย่อ">
+        <h2>ข้อมูลเด่นของสโมสร</h2>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num">1886</div>
+            <div class="stat-label">ปีที่ก่อตั้งสโมสร</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">13</div>
+            <div class="stat-label">แชมป์ลีกสูงสุดอังกฤษ</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">14</div>
+            <div class="stat-label">แชมป์เอฟเอ คัพ</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">60,704</div>
+            <div class="stat-label">ความจุเอมิเรตส์ สเตเดียม</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <!-- เมนูที่ 1: ภาพรวมสโมสร -->
+    <section id="about" class="content-section">
+      <div class="section-header">
+        <h2>1. ภาพรวมสโมสร (About the Club)</h2>
+        <span>#about</span>
+      </div>
+      <div class="cards-2">
+        <article class="info-card">
+          <span class="role-pill">จุดเริ่มต้น</span>
+          <h3>กำเนิดจากคนงานโรงงานอาวุธ</h3>
+          <p>
+            สโมสรก่อตั้งขึ้นในปี ค.ศ. 1886 ในชื่อ Dial Square โดยคนงานจากโรงงานผลิตอาวุธ Royal Arsenal
+            ย่านวูลวิช ทางตะวันออกเฉียงใต้ของกรุงลอนดอน ก่อนจะพัฒนาเป็นหนึ่งในสโมสรชั้นนำของอังกฤษ
+          </p>
+          <ul class="detail-list">
+            <li><strong>ฉายา:</strong> เดอะ กันเนอร์ส (The Gunners)</li>
+            <li><strong>คติพจน์:</strong> Victoria Concordia Crescit (ชัยชนะเติบโตจากความสามัคคี)</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <span class="role-pill role-pill--navy">ปรัชญาฟุตบอล</span>
+          <h3>เกมรุกสร้างสรรค์และระบบเยาวชน</h3>
+          <p>
+            อาร์เซนอลเป็นที่รู้จักจากสไตล์การต่อบอลที่ลื่นไหล กล้าเปิดเกมรุก
+            และการปั้นผู้เล่นดาวรุ่งจากอะคาเดมี Hale End ขึ้นมาสู่ทีมชุดใหญ่อย่างต่อเนื่อง
+          </p>
+          <ul class="detail-list">
+            <li><strong>ลีกการแข่งขัน:</strong> พรีเมียร์ลีก อังกฤษ (Premier League)</li>
+            <li><strong>ฐานแฟนบอล:</strong> มีแฟนบอลติดตามทั่วโลกอย่างเหนียวแน่น</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- เมนูที่ 2: ขุมกำลังสำคัญ -->
+    <section id="squad" class="content-section">
+      <div class="section-header">
+        <h2>2. ขุมกำลังและตำแหน่งหลัก (Key Squad)</h2>
+        <span>#squad</span>
+      </div>
+      <div class="cards-3">
+        <article class="info-card">
+          <span class="role-pill">แนวรับ &amp; คุมจังหวะ</span>
+          <h3>เกมรับมีวินัยและออกบอลจากแดนหลัง</h3>
+          <p>
+            หัวใจของทีมยุคใหม่คือการยืนตำแหน่งรัดกุม ดวลลูกกลางอากาศและภาคพื้นดินได้ดี
+            พร้อมเริ่มเกมรุกอย่างแม่นยำตั้งแต่แนวรับ
+          </p>
+          <ul class="detail-list">
+            <li>เน้นการเพรสซิ่งสูงและปิดพื้นที่อันตราย</li>
+            <li>เชื่อมเกมกับกองกลางได้อย่างรวดเร็ว</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <span class="role-pill role-pill--navy">แดนกลาง</span>
+          <h3>ห้องเครื่องขับเคลื่อนเกมรุก-รับ</h3>
+          <p>
+            กองกลางทำหน้าที่สมดุลระหว่างการตัดเกมคู่แข่งและการจ่ายบอลทะลุช่อง
+            สร้างจังหวะเข้าทำในพื้นที่สุดท้าย
+          </p>
+          <ul class="detail-list">
+            <li>คุมจังหวะการครองบอลและเปลี่ยนสปีดเกม</li>
+            <li>สนับสนุนทั้งเกมรับและเกมรุกตลอด 90 นาที</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <span class="role-pill role-pill--gold">แนวรุก</span>
+          <h3>ความเร็ว ความคล่องตัว และการจบสกอร์</h3>
+          <p>
+            ผู้เล่นริมเส้นและกองหน้าเน้นการฉีกแนวรับ ดวลตัวต่อตัว
+            และสร้างความหลากหลายในการเข้าทำประตู
+          </p>
+          <ul class="detail-list">
+            <li>โจมตีพื้นที่ว่างด้านหลังแนวรับคู่แข่ง</li>
+            <li>ประสานงานเข้าทำร่วมกันเป็นทีม</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- เมนูที่ 3: เกียรติประวัติ -->
+    <section id="history" class="content-section">
+      <div class="section-header">
+        <h2>3. เกียรติประวัติและช่วงเวลาสำคัญ (Honours &amp; Legacy)</h2>
+        <span>#history</span>
+      </div>
+      <div class="cards-3">
+        <article class="info-card">
+          <span class="role-pill">แชมป์ลีกสูงสุด</span>
+          <h3>13 สมัย &amp; ฤดูกาลไร้พ่าย 2003/04</h3>
+          <p>
+            หนึ่งในความสำเร็จอันยิ่งใหญ่ที่สุดคือการคว้าแชมป์พรีเมียร์ลีกฤดูกาล 2003/04 แบบไม่แพ้ใครตลอดทั้งซีซัน
+            (ชนะ 26 เสมอ 12) จนได้รับฉายา "The Invincibles"
+          </p>
+        </article>
+
+        <article class="info-card">
+          <span class="role-pill role-pill--navy">เอฟเอ คัพ</span>
+          <h3>14 สมัย สูงสุดในประวัติศาสตร์รายการ</h3>
+          <p>
+            อาร์เซนอลเป็นเจ้าของสถิติคว้าแชมป์เอฟเอ คัพ มากที่สุดในฟุตบอลอังกฤษ
+            สร้างความทรงจำและนัดชิงชนะเลิศสุดคลาสสิกมากมาย
+          </p>
+        </article>
+
+        <article class="info-card">
+          <span class="role-pill role-pill--gold">อัตลักษณ์สีทีม</span>
+          <h3>แดง-ขาว และน้ำเงิน-ทอง</h3>
+          <p>
+            ชุดเหย้าสีแดงลำตัวตัดแขนสีขาวเป็นเอกลักษณ์ที่คุ้นตา ขณะที่สีน้ำเงินเข้มและสีทอง
+            ช่วยเพิ่มมิติความหรูหราในงานออกแบบและชุดแข่งขัน
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- เมนูที่ 4: สนามเหย้า & อัตลักษณ์ -->
+    <section id="stadium" class="content-section">
+      <div class="section-header">
+        <h2>4. สนามเหย้าและประสบการณ์ UX/UI (Emirates &amp; Design)</h2>
+        <span>#stadium</span>
+      </div>
+      <div class="cards-2">
+        <article class="info-card">
+          <span class="role-pill">สนามเหย้า</span>
+          <h3>เอมิเรตส์ สเตเดียม (Emirates Stadium)</h3>
+          <p>
+            ตั้งอยู่ในย่านฮอลโลเวย์ ทางตอนเหนือของกรุงลอนดอน เปิดใช้งานตั้งแต่ปี ค.ศ. 2006
+            แทนที่สนามไฮบิวรีอันเก่าแก่ รองรับแฟนบอลได้กว่า 60,000 คน
+          </p>
+          <ul class="detail-list">
+            <li>บรรยากาศเชียร์คึกคักทุกเกมการแข่งขัน</li>
+            <li>สิ่งอำนวยความสะดวกทันสมัยครบครัน</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <span class="role-pill role-pill--navy">หลักการ UX/UI ในหน้านี้</span>
+          <h3>ออกแบบให้คลิกง่าย อ่านจบในหน้าเดียว</h3>
+          <p>
+            วางโครงสร้างเมนูด้านบนแบบ Sticky คงที่ตลอดการเลื่อนดู มี Smooth Scroll
+            และไฮไลต์สีแดง-ขาว-น้ำเงิน-ทอง เพื่อให้ผู้ใช้แยกหมวดหมู่ข้อมูลได้ทันที
+          </p>
+          <ul class="detail-list">
+            <li>รองรับการแสดงผลทั้งหน้าจอคอมพิวเตอร์และมือถือ</li>
+            <li>จัดลำดับความสำคัญจากภาพรวม สู่รายละเอียดแต่ละหัวข้อ</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Arsenal FC Single-Page Website Concept • <a href="#top">กลับไปด้านบนสุด ↑</a>
+    </p>
+  </footer>
+
+</body>
+</html>
